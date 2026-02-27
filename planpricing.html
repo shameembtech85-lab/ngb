@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan & Pricing – Nagercoil Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:  #0d1b35;
+    --gold:  #e8a020;
+    --yellow:#f5c518;
+    --white: #ffffff;
+    --text:  #222;
+    --muted: #555;
+  }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text);
+    background: #fff;
+    overflow-x: hidden;
+  }
+
+  /* ══════════ NAVBAR ══════════ */
+  .navbar {
+    background: var(--navy);
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 0 50px; height: 68px;
+    position: sticky; top: 0; z-index: 999;
+    box-shadow: 0 2px 12px rgba(0,0,0,.35);
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 6px; }
+  .logo-icon svg { width: 50px; height: 50px; }
+  .logo-wordmark { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-wordmark .w1 {
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 13px;
+    color: var(--gold); letter-spacing: 1px; text-transform: uppercase;
+  }
+  .logo-wordmark .w2 {
+    font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 9px;
+    color: var(--gold); letter-spacing: 2.5px; text-transform: uppercase;
+  }
+  .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+  .nav-links a {
+    font-size: 13.5px; font-weight: 600; color: var(--white);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .btn-enquiry {
+    background: var(--gold); color: var(--navy);
+    border: none; cursor: pointer;
+    padding: 8px 26px; border-radius: 5px;
+    font-size: 13.5px; font-weight: 700;
+    transition: background .2s, transform .2s;
+  }
+  .btn-enquiry:hover { background: #f5b830; transform: translateY(-1px); }
+
+  /* ══════════ HERO BANNER ══════════ */
+  .hero-banner {
+    width: 100%; height: 360px; overflow: hidden;
+  }
+  .hero-banner img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 35%; display: block;
+  }
+
+  /* ══════════ PRICING SECTION ══════════ */
+  .pricing-section {
+    background: #fff;
+    padding: 60px 80px 80px;
+    text-align: center;
+  }
+
+  .pricing-section h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px; font-weight: 700;
+    margin-bottom: 18px; color: var(--text);
+  }
+  .pricing-section h2 .gold { color: var(--gold); }
+
+  .pricing-intro {
+    max-width: 600px; margin: 0 auto 40px;
+    font-size: 14px; color: var(--muted); line-height: 1.75;
+  }
+
+  /* ── Tab Buttons ── */
+  .tab-buttons {
+    display: flex; justify-content: center;
+    gap: 10px; margin-bottom: 50px;
+  }
+  .tab-btn {
+    padding: 11px 28px;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer; border: none;
+    transition: all .25s;
+  }
+  .tab-btn.active-gold {
+    background: var(--gold); color: var(--navy);
+  }
+  .tab-btn.inactive-navy {
+    background: var(--navy); color: var(--white);
+  }
+  .tab-btn:hover { opacity: .88; transform: translateY(-1px); }
+
+  /* ── Price Badge Widget ── */
+  .price-badge-wrap {
+    display: flex; justify-content: center;
+    margin-bottom: 55px;
+  }
+
+  .price-badge {
+    position: relative;
+    width: 220px;
+  }
+
+  /* Pentagon top shape */
+  .badge-top {
+    width: 220px; height: 110px;
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a6e 100%);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 50% 100%, 0% 70%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding-top: 10px;
+    position: relative; z-index: 2;
+  }
+  .badge-top::before {
+    content: '';
+    position: absolute; top: -6px; left: -6px; right: -6px; bottom: 0;
+    background: linear-gradient(135deg, var(--gold) 0%, #e8a020 100%);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 50% 100%, 0% 70%);
+    z-index: -1;
+  }
+
+  .badge-pkg-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 18px;
+    color: var(--gold); line-height: 1.1; text-align: center;
+  }
+  .badge-pkg-title span { display: block; }
+
+  /* Circle with rupee icon */
+  .badge-circle {
+    width: 52px; height: 52px;
+    border-radius: 50%; border: 3px solid var(--gold);
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 6px;
+    color: var(--white); font-size: 20px;
+  }
+
+  /* Bottom arc / price area */
+  .badge-bottom {
+    background: var(--navy);
+    border-radius: 0 0 50% 50% / 0 0 30px 30px;
+    padding: 4px 20px 22px;
+    margin-top: -2px;
+    text-align: center;
+  }
+  .badge-price {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 42px;
+    color: var(--white); line-height: 1;
+  }
+  .badge-per {
+    font-size: 12px; color: rgba(255,255,255,.75);
+    font-family: 'Montserrat', sans-serif; font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* Gold dots on sides */
+  .badge-dots {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-top: -10px;
+    padding: 0 5px;
+  }
+  .dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--gold);
+  }
+  /* arc line */
+  .badge-arc {
+    width: 170px; height: 35px;
+    border: 2px solid var(--text); border-top: none;
+    border-radius: 0 0 100px 100px;
+    margin: 0 auto; margin-top: -2px;
+  }
+
+  /* ── Feature Cards Grid ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    text-align: left;
+  }
+
+  .feature-card {
+    background: var(--yellow);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .feature-card-header {
+    background: var(--navy);
+    color: var(--yellow);
+    padding: 10px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 14px;
+    letter-spacing: .3px;
+  }
+
+  .feature-card-body {
+    padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .fi-icon {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--navy);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--yellow); font-size: 14px;
+  }
+  .fi-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--navy); line-height: 1.4;
+    padding-top: 5px;
+  }
+
+  /* Tab content panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ══════════ FOOTER ══════════ */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.78);
+    padding: 52px 80px 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1.2fr 2fr;
+    gap: 60px; margin-bottom: 38px;
+  }
+  .footer-brand-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .f-logo svg { width: 56px; height: 56px; }
+  .f-words { display: flex; flex-direction: column; justify-content: center; }
+  .f-words .fw1 {
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 14px;
+    color: var(--gold); letter-spacing: 1px;
+  }
+  .f-words .fw2 {
+    font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 8px;
+    color: var(--gold); letter-spacing: 2.5px; text-transform: uppercase;
+  }
+  .footer-desc { font-size: 13px; line-height: 1.75; margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 10px; }
+  .soc {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: #fff; text-decoration: none;
+    transition: transform .2s;
+  }
+  .soc:hover { transform: scale(1.12); }
+  .soc-ig  { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+  .soc-yt  { background: #ff0000; }
+  .soc-fb  { background: #1877f2; }
+  .footer-col h4 {
+    font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 700;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 13px; }
+  .footer-col ul a {
+    color: rgba(255,255,255,.75); font-size: 13.5px; text-decoration: none; transition: color .2s;
+  }
+  .footer-col ul a:hover { color: var(--gold); }
+  .contact-item {
+    display: flex; align-items: flex-start;
+    gap: 12px; margin-bottom: 15px; font-size: 13.5px; color: rgba(255,255,255,.78);
+  }
+  .ci-icon {
+    width: 30px; height: 30px; flex-shrink: 0;
+    background: var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--navy); font-size: 12px; margin-top: 1px;
+  }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.1); margin-bottom: 16px; }
+  .footer-bottom { text-align: center; font-size: 12px; color: rgba(255,255,255,.32); }
+
+  @media(max-width:800px){
+    .navbar { padding: 0 18px; }
+    .nav-links, .btn-enquiry { display: none; }
+    .pricing-section { padding: 36px 18px 50px; }
+    .features-grid { grid-template-columns: 1fr; }
+    footer { padding: 38px 18px 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="navbar">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg viewBox="0 0 50 50" fill="none">
+        <polygon points="4,44 4,10 18,30 18,10 27,10 27,22" fill="#e8a020"/>
+        <polygon points="23,44 23,20 38,42 45,42 45,10 38,10 38,30 23,10 14,10 14,44" fill="#ffffff"/>
+      </svg>
+    </div>
+    <div class="logo-wordmark">
+      <span class="w1">Nagercoil</span>
+      <span class="w2">Builders</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="planpricing.html">Plan &amp; Pricing</a></li>
+    <li><a href="projects.html">Projects</a></li>
+  </ul>
+  <button class="btn-enquiry">Enquiry</button>
+</nav>
+
+<!-- ══════════════ HERO BANNER ══════════════ -->
+<div class="hero-banner">
+  <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=90"
+       alt="Luxury mansion at dusk">
+</div>
+
+<!-- ══════════════ PRICING SECTION ══════════════ -->
+<section class="pricing-section">
+
+  <h2>Choose Your <span class="gold">Design</span> Packages</h2>
+  <p class="pricing-intro">
+    Our Design Package feature allows you to select a construction design plan that best fits your vision and
+    budget. Whether you need a basic, Standard, or Premium package, we offer tailored solutions with detailed
+    architectural layouts, 3D renderings, and expert consultations. Simplify your construction journey with a
+    design package that meets your needs!
+  </p>
+
+  <!-- Tab Buttons -->
+  <div class="tab-buttons">
+    <button class="tab-btn active-gold" onclick="switchTab('basic', this)">Basic Package</button>
+    <button class="tab-btn inactive-navy" onclick="switchTab('standard', this)">Standard Package</button>
+    <button class="tab-btn inactive-navy" onclick="switchTab('premium', this)">Premium Package</button>
+  </div>
+
+  <!-- ── BASIC PACKAGE ── -->
+  <div id="tab-basic" class="tab-panel active">
+
+    <!-- Price Badge -->
+    <div class="price-badge-wrap">
+      <div class="price-badge">
+        <div class="badge-top">
+          <div class="badge-pkg-title">
+            <span>Basic</span>
+            <span>Package</span>
+          </div>
+          <div class="badge-circle">
+            <i class="fas fa-rupee-sign"></i>
+          </div>
+        </div>
+        <div class="badge-bottom">
+          <div class="badge-price">1600</div>
+          <div class="badge-per">Per Sq Feet</div>
+        </div>
+        <div class="badge-dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="badge-arc"></div>
+      </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="features-grid">
+
+      <!-- Constructions -->
+      <div class="feature-card">
+        <div class="feature-card-header">Constructions</div>
+        <div class="feature-card-body">
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-file-alt"></i></div>
+            <div class="fi-text">Plan- 2D Only</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-layer-group"></i></div>
+            <div class="fi-text">Foundation- Load Bearing(black stone Foundation)</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-th"></i></div>
+            <div class="fi-text">Brick- Country Brick</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-mountain"></i></div>
+            <div class="fi-text">Sand- M Sand</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-industry"></i></div>
+            <div class="fi-text">Cement- Shankar</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-grip-lines"></i></div>
+            <div class="fi-text">Steel- 550 D TMT</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-border-all"></i></div>
+            <div class="fi-text">Flooring- Tiles 40 Rs Per Sq Feet</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Electrical work -->
+      <div class="feature-card">
+        <div class="feature-card-header">Electrical work</div>
+        <div class="feature-card-body">
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-plug"></i></div>
+            <div class="fi-text">Wire- Kundan</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-toggle-on"></i></div>
+            <div class="fi-text">Switch- Hi Fi (Normal)</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-th-large"></i></div>
+            <div class="fi-text">Switch Board- Wooden Board</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-lightbulb"></i></div>
+            <div class="fi-text">Lights- Limited</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-project-diagram"></i></div>
+            <div class="fi-text">Wiring- Single Phase Wires</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plumbing & Painting -->
+      <div class="feature-card">
+        <div class="feature-card-header">Plumbing &amp; Painting</div>
+        <div class="feature-card-body">
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-toilet"></i></div>
+            <div class="fi-text">Sanitary Item- 1 Western Closet + Normal Shower</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-faucet"></i></div>
+            <div class="fi-text">Tape Fittings- PVC Fittings Normal</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-paint-roller"></i></div>
+            <div class="fi-text">Painting- White wash Only</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-water"></i></div>
+            <div class="fi-text">Overhead tank- 1000 Litre(One Piece)</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-tint"></i></div>
+            <div class="fi-text">2000 Litre Sump+ Septic Tank Free</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra work -->
+      <div class="feature-card">
+        <div class="feature-card-header">Extra work</div>
+        <div class="feature-card-body">
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-bolt"></i></div>
+            <div class="fi-text">Temporary EB Connection</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-border-style"></i></div>
+            <div class="fi-text">Compound Wall</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-arrows-alt-v"></i></div>
+            <div class="fi-text">Foundation Additional Height</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-cogs"></i></div>
+            <div class="fi-text">Borewall + Motor Fittings + Labor Charges</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-tree"></i></div>
+            <div class="fi-text">Wood - Neem ( Nilai+ Window)</div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon"><i class="fas fa-door-closed"></i></div>
+            <div class="fi-text">Door- Laminate Door</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /features-grid -->
+  </div><!-- /tab-basic -->
+
+  <!-- ── STANDARD PACKAGE ── -->
+  <div id="tab-standard" class="tab-panel">
+    <div class="price-badge-wrap">
+      <div class="price-badge">
+        <div class="badge-top">
+          <div class="badge-pkg-title"><span>Standard</span><span>Package</span></div>
+          <div class="badge-circle"><i class="fas fa-rupee-sign"></i></div>
+        </div>
+        <div class="badge-bottom">
+          <div class="badge-price">2000</div>
+          <div class="badge-per">Per Sq Feet</div>
+        </div>
+        <div class="badge-dots"><div class="dot"></div><div class="dot"></div></div>
+        <div class="badge-arc"></div>
+      </div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-card-header">Constructions</div>
+        <div class="feature-card-body">
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-file-alt"></i></div><div class="fi-text">Plan- 2D + 3D Elevation</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-layer-group"></i></div><div class="fi-text">Foundation- RCC Raft Foundation</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-th"></i></div><div class="fi-text">Brick- Wire Cut Brick</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-mountain"></i></div><div class="fi-text">Sand- River Sand</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-industry"></i></div><div class="fi-text">Cement- Ultratech / Ramco</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-grip-lines"></i></div><div class="fi-text">Steel- 550 D Fe TMT</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-border-all"></i></div><div class="fi-text">Flooring- Tiles 60 Rs Per Sq Feet</div></div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header">Electrical work</div>
+        <div class="feature-card-body">
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-plug"></i></div><div class="fi-text">Wire- Finolex / Polycab</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-toggle-on"></i></div><div class="fi-text">Switch- Anchor / Havells</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-th-large"></i></div><div class="fi-text">Switch Board- PVC Board</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-lightbulb"></i></div><div class="fi-text">Lights- Standard LED</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-project-diagram"></i></div><div class="fi-text">Wiring- Three Phase Wires</div></div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header">Plumbing &amp; Painting</div>
+        <div class="feature-card-body">
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-toilet"></i></div><div class="fi-text">Sanitary Item- 2 Western Closet + Shower Set</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-faucet"></i></div><div class="fi-text">Tape Fittings- CPVC Fittings</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-paint-roller"></i></div><div class="fi-text">Painting- Emulsion Paint (Interior)</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-water"></i></div><div class="fi-text">Overhead tank- 1500 Litre (Two Piece)</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-tint"></i></div><div class="fi-text">3000 Litre Sump + Septic Tank Free</div></div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header">Extra work</div>
+        <div class="feature-card-body">
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-bolt"></i></div><div class="fi-text">Permanent EB Connection</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-border-style"></i></div><div class="fi-text">Compound Wall with Gate</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-arrows-alt-v"></i></div><div class="fi-text">Foundation Additional Height</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-cogs"></i></div><div class="fi-text">Borewall + Submersible Motor + Labor</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-tree"></i></div><div class="fi-text">Wood - Teak (Door + Window)</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-door-closed"></i></div><div class="fi-text">Door- Teak Wood Door</div></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /tab-standard -->
+
+  <!-- ── PREMIUM PACKAGE ── -->
+  <div id="tab-premium" class="tab-panel">
+    <div class="price-badge-wrap">
+      <div class="price-badge">
+        <div class="badge-top">
+          <div class="badge-pkg-title"><span>Premium</span><span>Package</span></div>
+          <div class="badge-circle"><i class="fas fa-rupee-sign"></i></div>
+        </div>
+        <div class="badge-bottom">
+          <div class="badge-price">2500</div>
+          <div class="badge-per">Per Sq Feet</div>
+        </div>
+        <div class="badge-dots"><div class="dot"></div><div class="dot"></div></div>
+        <div class="badge-arc"></div>
+      </div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-card-header">Constructions</div>
+        <div class="feature-card-body">
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-file-alt"></i></div><div class="fi-text">Plan- 2D + 3D Walkthrough</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-layer-group"></i></div><div class="fi-text">Foundation- Pile Foundation</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-th"></i></div><div class="fi-text">Brick- AAC Block Brick</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-mountain"></i></div><div class="fi-text">Sand- Premium River Sand</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-industry"></i></div><div class="fi-text">Cement- Ultratech OPC 53 Grade</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-grip-lines"></i></div><div class="fi-text">Steel- 600 D Fe TMT</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-border-all"></i></div><div class="fi-text">Flooring- Vitrified Tiles 100+ Rs</div></div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header">Electrical work</div>
+        <div class="feature-card-body">
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-plug"></i></div><div class="fi-text">Wire- Finolex / Polycab (Premium)</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-toggle-on"></i></div><div class="fi-text">Switch- Schneider / Legrand</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-th-large"></i></div><div class="fi-text">Switch Board- Modular Plate</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-lightbulb"></i></div><div class="fi-text">Lights- Premium LED + Accent</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-project-diagram"></i></div><div class="fi-text">Wiring- Three Phase + Earth Leakage</div></div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header">Plumbing &amp; Painting</div>
+        <div class="feature-card-body">
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-toilet"></i></div><div class="fi-text">Sanitary- Branded Full Set (Jaquar)</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-faucet"></i></div><div class="fi-text">Tape Fittings- Jaquar / Parryware</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-paint-roller"></i></div><div class="fi-text">Painting- Asian Paints Premium</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-water"></i></div><div class="fi-text">Overhead tank- 2000 Litre Premium</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-tint"></i></div><div class="fi-text">5000 Litre Sump + Septic + ETP Free</div></div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-header">Extra work</div>
+        <div class="feature-card-body">
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-bolt"></i></div><div class="fi-text">Permanent EB + Solar Ready</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-border-style"></i></div><div class="fi-text">Compound Wall + Automatic Gate</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-arrows-alt-v"></i></div><div class="fi-text">Foundation Extra Height Free</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-cogs"></i></div><div class="fi-text">Borewall + VFD Motor + Full Labor</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-tree"></i></div><div class="fi-text">Wood - Burma Teak (Full)</div></div>
+          <div class="feature-item"><div class="fi-icon"><i class="fas fa-door-closed"></i></div><div class="fi-text">Door- Burma Teak + Glass Panel</div></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /tab-premium -->
+
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-row">
+        <div class="f-logo">
+          <svg viewBox="0 0 56 56" fill="none">
+            <polygon points="4,50 4,12 20,36 20,12 30,12 30,26" fill="#e8a020"/>
+            <polygon points="26,50 26,24 42,48 50,48 50,12 42,12 42,34 26,12 16,12 16,50" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="f-words">
+          <span class="fw1">Nagercoil</span>
+          <span class="fw2">Builders</span>
+        </div>
+      </div>
+      <p class="footer-desc">Nagercoil Builders offering a range of services from residential and commercial building to interior design and renovation.</p>
+      <div class="footer-social">
+        <a href="#" class="soc soc-ig"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc soc-yt"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="soc soc-fb"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Plans and Pricing</a></li>
+        <li><a href="#">Projects</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="contact-item"><div class="ci-icon"><i class="fas fa-phone"></i></div><span>+91 9597751076, 9443102048</span></div>
+      <div class="contact-item"><div class="ci-icon"><i class="fas fa-envelope"></i></div><span>nagercoilbuilders2@gmail.com</span></div>
+      <div class="contact-item"><div class="ci-icon"><i class="fas fa-globe"></i></div><span>www.nagercoilbuilders.com</span></div>
+      <div class="contact-item"><div class="ci-icon"><i class="fas fa-location-arrow"></i></div><span>4/26A Adaikalapattinam, Pavoorchatram.</span></div>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <p class="footer-bottom">&copy; 2024 Nagercoil Builders. All Rights Reserved.</p>
+</footer>
+
+<script>
+  function switchTab(pkg, btn) {
+    // Hide all panels
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    // Reset all buttons
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active-gold');
+      b.classList.add('inactive-navy');
+    });
+    // Show selected panel
+    document.getElementById('tab-' + pkg).classList.add('active');
+    // Activate clicked button
+    btn.classList.remove('inactive-navy');
+    btn.classList.add('active-gold');
+  }
+</script>
+
+</body>
+</html>

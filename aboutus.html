@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – Nagercoil Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:      #0d1b35;
+    --gold:      #e8a020;
+    --gold-dark: #c8860a;
+    --white:     #ffffff;
+    --text:      #222222;
+    --text-mid:  #444444;
+    --text-light:#666666;
+  }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+    background: #fff;
+  }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+    height: 70px;
+    position: sticky; top: 0; z-index: 999;
+  }
+
+  /* Logo mark – two overlapping "N" / arrow shapes */
+  .logo-wrap { display: flex; align-items: center; gap: 0; }
+
+  .logo-icon {
+    width: 52px; height: 52px;
+    position: relative;
+  }
+  .logo-icon svg { width: 52px; height: 52px; }
+
+  .logo-wordmark {
+    display: flex; flex-direction: column;
+    line-height: 1; margin-left: 2px;
+  }
+  .logo-wordmark .w1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .logo-wordmark .w2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600; font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center;
+    gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--white);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .btn-enquiry {
+    background: var(--gold);
+    color: var(--navy);
+    border: none; cursor: pointer;
+    padding: 9px 28px;
+    border-radius: 5px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px; font-weight: 700;
+    transition: background .2s, transform .2s;
+  }
+  .btn-enquiry:hover { background: #f5b830; transform: translateY(-1px); }
+
+  /* ── HERO BANNER ── */
+  .hero-banner {
+    width: 100%;
+    height: 460px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-banner img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
+  }
+
+  /* ── ABOUT SECTION ── */
+  .about-section {
+    background: #fff;
+    padding: 60px 80px 80px;
+  }
+
+  .about-section h2 {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px; font-weight: 700;
+    margin-bottom: 55px;
+    color: var(--text);
+  }
+  .about-section h2 .gold { color: var(--gold); }
+
+  /* two-column layout */
+  .about-body {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  /* ── Photo collage ── */
+  .photo-collage {
+    position: relative;
+    height: 460px;
+  }
+
+  /* Big left photo – tall, rounded, sits top-left */
+  .photo-big {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200px; height: 290px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.18);
+  }
+  .photo-big img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Small bottom-left photo */
+  .photo-small-bl {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 200px; height: 175px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.18);
+  }
+  .photo-small-bl img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Right photo – medium, overlapping, sits middle-right */
+  .photo-right {
+    position: absolute;
+    top: 80px; left: 185px;
+    width: 195px; height: 270px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.22);
+  }
+  .photo-right img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── Text side ── */
+  .about-text {
+    padding-left: 10px;
+  }
+  .about-text p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text-mid);
+  }
+  .about-text p .brand {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.78);
+    padding: 55px 80px 35px;
+    margin-top: 20px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 2fr;
+    gap: 60px;
+    margin-bottom: 40px;
+  }
+
+  /* brand column */
+  .footer-brand { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .footer-logo-icon { width: 58px; height: 58px; flex-shrink: 0; }
+  .footer-logo-icon svg { width: 58px; height: 58px; }
+  .footer-brand-words { display: flex; flex-direction: column; justify-content: center; }
+  .footer-brand-words .fw1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900; font-size: 15px;
+    color: var(--gold); letter-spacing: 1px;
+  }
+  .footer-brand-words .fw2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px; font-weight: 600;
+    color: var(--gold); letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+  .footer-about-text { font-size: 13px; line-height: 1.75; margin-bottom: 22px; }
+
+  .footer-social { display: flex; gap: 10px; }
+  .soc {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: #fff;
+    transition: transform .2s, opacity .2s;
+    text-decoration: none;
+  }
+  .soc:hover { transform: scale(1.12); opacity: .85; }
+  .soc-ig  { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+  .soc-yt  { background: #ff0000; }
+  .soc-fb  { background: #1877f2; }
+
+  /* categories */
+  .footer-col h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--gold); margin-bottom: 22px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 14px; }
+  .footer-col ul a {
+    color: rgba(255,255,255,0.78);
+    font-size: 14px; text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-col ul a:hover { color: var(--gold); }
+
+  /* contact */
+  .contact-item {
+    display: flex; align-items: flex-start;
+    gap: 14px; margin-bottom: 16px; font-size: 14px;
+    color: rgba(255,255,255,0.78);
+  }
+  .contact-icon-wrap {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--navy); font-size: 13px;
+    margin-top: 1px;
+  }
+
+  .footer-divider {
+    border: none; border-top: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 18px;
+  }
+  .footer-bottom {
+    text-align: center;
+    font-size: 12px; color: rgba(255,255,255,0.35);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    .navbar { padding: 0 20px; }
+    .nav-links, .btn-enquiry { display: none; }
+    .about-section { padding: 40px 20px 60px; }
+    .about-body { grid-template-columns: 1fr; gap: 40px; }
+    .photo-collage { height: 360px; }
+    .photo-big { width: 160px; height: 230px; }
+    .photo-small-bl { width: 160px; height: 140px; }
+    .photo-right { left: 148px; width: 160px; height: 220px; }
+    footer { padding: 40px 20px 25px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 35px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="navbar">
+
+  <div class="logo-wrap">
+    <!-- NB icon: two stacked angular letterforms in gold + white outline -->
+    <div class="logo-icon">
+      <svg viewBox="0 0 52 52" fill="none">
+        <!-- background rounded square -->
+        <rect width="52" height="52" rx="0" fill="transparent"/>
+        <!-- left N / arrow shape (gold) -->
+        <polygon points="6,44 6,10 20,32 20,10 28,10 28,22" fill="#e8a020"/>
+        <!-- right shape / second mark (white/light) -->
+        <polygon points="24,44 24,20 38,42 46,42 46,10 38,10 38,30 24,10 16,10 16,44" fill="#ffffff"/>
+        <!-- underline text area -->
+        <rect x="6" y="46" width="40" height="1" fill="#e8a020" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="logo-wordmark">
+      <span class="w1">Nagercoil</span>
+      <span class="w2">Builders</span>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="planpricing.html">Plan &amp; Pricing</a></li>
+    <li><a href="projects.html">Projects</a></li>
+  </ul>
+
+  <button class="btn-enquiry">Enquiry</button>
+</nav>
+
+<!-- ══════════════ HERO BANNER ══════════════ -->
+<div class="hero-banner">
+  <img
+    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=90"
+    alt="Modern luxury home at dusk"
+  >
+</div>
+
+<!-- ══════════════ ABOUT SECTION ══════════════ -->
+<section class="about-section">
+  <h2><span class="gold">About</span> Us</h2>
+
+  <div class="about-body">
+
+    <!-- Photo collage -->
+    <div class="photo-collage">
+
+      <!-- large top-left: construction site workers -->
+      <div class="photo-big">
+        <img
+          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=85"
+          alt="Construction workers on site">
+      </div>
+
+      <!-- small bottom-left: workers reviewing plans -->
+      <div class="photo-small-bl">
+        <img
+          src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=500&q=85"
+          alt="Workers reviewing blueprints">
+      </div>
+
+      <!-- right overlapping: engineer close-up -->
+      <div class="photo-right">
+        <img
+          src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=500&q=85"
+          alt="Engineer in hard hat">
+      </div>
+
+    </div>
+
+    <!-- Text -->
+    <div class="about-text">
+      <p>
+        At <span class="brand">Nagercoil Builders</span> we specialize in constructing
+        innovative and durable buildings tailored to your vision. With years of expertise
+        and a commitment to excellence, we deliver projects that combine functionality,
+        aesthetics, and sustainability. From design to delivery, we ensure every step of
+        the process meets the highest standards.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-grid">
+
+    <!-- Brand & about -->
+    <div>
+      <div class="footer-brand">
+        <div class="footer-logo-icon">
+          <svg viewBox="0 0 58 58" fill="none">
+            <rect width="58" height="58" rx="0" fill="transparent"/>
+            <polygon points="6,50 6,12 22,36 22,12 32,12 32,26" fill="#e8a020"/>
+            <polygon points="28,50 28,24 44,48 52,48 52,12 44,12 44,34 28,12 18,12 18,50" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="footer-brand-words">
+          <span class="fw1">Nagercoil</span>
+          <span class="fw2">Builders</span>
+        </div>
+      </div>
+      <p class="footer-about-text">
+        Nagercoil Builders offering a range of services from residential and commercial
+        building to interior design and renovation.
+      </p>
+      <div class="footer-social">
+        <a href="#" class="soc soc-ig"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc soc-yt"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="soc soc-fb"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Plans and Pricing</a></li>
+        <li><a href="#">Projects</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+
+      <div class="contact-item">
+        <div class="contact-icon-wrap"><i class="fas fa-phone"></i></div>
+        <span>+91 9597751076, 9443102048</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap"><i class="fas fa-envelope"></i></div>
+        <span>nagercoilbuilders2@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap"><i class="fas fa-globe"></i></div>
+        <span>www.nagercoilbuilders.com</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap"><i class="fas fa-location-arrow"></i></div>
+        <span>4/26A Adaikalapattinam,<br>Pavoorchatram.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="footer-divider">
+  <p class="footer-bottom">&copy; 2024 Nagercoil Builders. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
